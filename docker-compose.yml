@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000" # Map host port 3000 to container port 3000
+    volumes:
+      - .:/app # Mount the current directory into the container for development
+      - /app/node_modules # Exclude node_modules from host mount to prevent conflicts
+    environment:
+      NODE_ENV: development # Set environment variables

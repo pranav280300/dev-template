@@ -1,0 +1,22 @@
+{
+  "name": "dev-template",
+  "version": "1.0.0",
+  "description": "starter template to build node + typescript + prisma backend",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsx --watch src/index.ts"
+  },
+  "author": "pranav",
+  "license": "ISC",
+  "volta": {
+    "node": "22.20.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
