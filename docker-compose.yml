@@ -1,10 +1,14 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      args:
+        - PORT=${PORT:-3000}
     ports:
-      - "3000:3000" # Map host port 3000 to container port 3000
-    volumes:
-      - .:/app # Mount the current directory into the container for development
-      - /app/node_modules # Exclude node_modules from host mount to prevent conflicts
+      - "${PORT:-3000}:${PORT:-3000}"
     environment:
-      NODE_ENV: development # Set environment variables
+      - PORT=${PORT:-3000}
+      - NODE_ENV=development
+    volumes:
+      - .:/app
+      - /app/node_modules

@@ -8,6 +8,9 @@ RUN npm ci
 
 COPY . .
 
-EXPOSE 3000
+# Use environment variable for clarity (optional)
+ARG PORT=4000
+ENV PORT=$PORT
+EXPOSE ${PORT}
 
 CMD [ "npm", "start" ]
